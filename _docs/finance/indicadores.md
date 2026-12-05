@@ -1,5 +1,6 @@
 ---
 title: Indicadores
+description: Como o Banco Central calcula a TR a partir da TBF e do redutor R.
 module:
 permalink: /docs/finance/indicadores/
 redirect_from: /finance/

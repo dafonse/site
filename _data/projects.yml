@@ -1,0 +1,49 @@
+# Projetos em destaque na página inicial. `cat` precisa bater com um `id` de `filters`.
+
+filters:
+  - id: todos
+    label: Todos
+  - id: ia
+    label: IA e visão
+  - id: robotica
+    label: Robótica e embarcados
+  - id: produto
+    label: Produto e dados
+
+items:
+  - name: omnibot
+    cat: robotica
+    area: Robótica
+    url: https://github.com/dafonse/omnibot
+    desc: Robótica e autonomia, integrando visão computacional, controle e processamento embarcado.
+    tags: [Autonomia, Controle]
+  - name: yolo-application
+    cat: ia
+    area: IA
+    url: https://github.com/dafonse/yolo-application
+    desc: Detecção de objetos por visão computacional para protótipos de inspeção e automação visual.
+    tags: [YOLO, Detecção]
+  - name: mask-rcnn
+    cat: ia
+    area: IA
+    url: https://github.com/dafonse/mask-rcnn
+    desc: Experimentos de segmentação e reconhecimento visual com a arquitetura Mask R-CNN.
+    tags: [Segmentação, Deep learning]
+  - name: vehicle-hub
+    cat: produto
+    area: Produto
+    url: https://github.com/dafonse/vehicle-hub
+    desc: "Base para soluções digitais ligadas a veículos: dados automotivos, manutenção e registro."
+    tags: [Mobilidade, Produto digital]
+  - name: rpi-updater
+    cat: robotica
+    area: Embarcados
+    url: https://github.com/dafonse/rpi-updater
+    desc: Manutenção e atualização remota de ambientes em Raspberry Pi.
+    tags: [Raspberry Pi, DevOps]
+  - name: finance
+    cat: produto
+    area: Dados
+    url: https://github.com/dafonse/finance
+    desc: Organização financeira, automação de registros e análise de dados.
+    tags: [Finanças, Dados]

@@ -1,22 +1,14 @@
-- title: Docs
-  docs:
-  - customization
-  - home
-  - themes
-
-- title: Examples
-  docs:
-  - examples/bootstrap
-  - examples/cheatsheet
-  - examples/font-awesome
-  - examples/minha-pagina
-    
+# Grupos e ordem das notas no menu lateral (caminhos relativos a _docs/).
 - title: Finanças
   docs:
   - finance/index
   - finance/indicadores
-  - title: Renda Fixa
-    docs:
-    - finance/renda-fixa/index
-    - finance/renda-fixa/poupanca
-  
+
+- title: Renda Fixa
+  docs:
+  - finance/renda-fixa/index
+  - finance/renda-fixa/poupanca
+
+- title: Rascunhos
+  docs:
+  - examples/minha-pagina

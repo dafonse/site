@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: "en" }}">
+<html lang="{{ page.lang | default: site.lang | default: "pt-BR" }}">
 
 {% include head.html %}
 
-<body>
+<body class="{% if page.url == '/' %}is-home{% endif %}{% if page.sectionid %} section-{{ page.sectionid }}{% endif %}">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
     {% include topnav.html %}
 
-    <div class="page-content">
-        <div class="wrapper">
-            {{ content }}
-        </div>
-    </div>
+    <main id="conteudo" class="page-content">
+        {{ content }}
+    </main>
 
     {% include footer.html %}
+    {% include search.html %}
     {% include js_files.html %}
 </body>
 

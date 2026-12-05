@@ -1,54 +1,232 @@
 ---
 layout: default
+title: Engenharia, IA e sistemas aplicados a problemas reais
+description: Portfólio profissional com projetos de engenharia, inteligência artificial, visão computacional, automação, robótica e desenvolvimento de produtos digitais.
 ---
+{% assign portfolio = site.data.portfolio %}
 
-<div class="header-container jumbotron">
-    <div class="container">
-        <h1>Jekyll Template for Project Websites</h1>
-        <p>Simple and modern design for publishing blog posts, documentation and many more things about your project.
-          You can now clone and start to create a website for your project like this one.</p>
-        <p><a class="btn btn-primary btn-lg" href="{{ "/docs/home/" | relative_url }}" role="button">Learn more</a></p>
+<section class="hero" id="inicio">
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <p class="eyebrow fade-up"><span class="blink-dot" aria-hidden="true"></span>Portfólio profissional · {{ site.author.name }}</p>
+      <h1 class="hero__title fade-up" style="--delay: 80ms">Engenharia, IA e sistemas aplicados a problemas reais.</h1>
+      <p class="hero__lead fade-up" style="--delay: 160ms">Atuação em visão computacional, automação, robótica, finanças, produtos veiculares e arquiteturas de software.</p>
+      <div class="hero__actions fade-up" style="--delay: 240ms">
+        <a class="btn btn--primary" href="#projetos">Ver projetos</a>
+        <a class="btn btn--secondary" href="{{ site.git_address }}">{% include icon.html name="github" size=18 %} Perfil no GitHub</a>
+      </div>
     </div>
+
+    <figure class="cv-feed fade-up" style="--delay: 200ms">
+      <svg viewBox="0 0 480 360" role="img" aria-label="Simulação de visão computacional detectando um robô, uma peça e um sensor">
+        <defs>
+          <pattern id="cv-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#1C232D" stroke-width="1"/></pattern>
+        </defs>
+        <rect width="480" height="360" fill="#0D1117"/>
+        <rect width="480" height="360" fill="url(#cv-grid)"/>
+
+        <path class="cv-trace" d="M205 170C205 120 150 112 122 104" fill="none" stroke="#5EC4B6" stroke-width="2" stroke-dasharray="6 4" opacity="0.7"/>
+
+        <g fill="none" stroke="#9AA4B2" stroke-width="2" stroke-linejoin="round">
+          <polygon points="118,100 104,124.2 76,124.2 62,100 76,75.8 104,75.8"/>
+          <circle cx="90" cy="100" r="9"/>
+          <rect x="150" y="172" width="110" height="68" rx="10"/>
+          <rect x="190" y="148" width="30" height="24" rx="4"/>
+          <circle cx="178" cy="250" r="12"/>
+          <circle cx="232" cy="250" r="12"/>
+          <path d="M205 148v-10"/>
+          <circle cx="370" cy="110" r="12"/>
+        </g>
+        <circle class="cv-pulse" cx="370" cy="110" r="22" fill="none" stroke="#5EC4B6" stroke-width="1.5"/>
+
+        <g class="cv-detect" style="--delay: 0.4s">
+          <g fill="none" stroke="#5EC4B6" stroke-width="2.5" stroke-linecap="round"><path d="M140 149V135h14"/><path d="M256 135h14v14"/><path d="M270 251v14h-14"/><path d="M154 265h-14v-14"/></g>
+          <rect x="140" y="112" width="48" height="18" rx="3" fill="#5EC4B6"/>
+          <text x="147" y="125" font-family="JetBrains Mono, monospace" font-size="11" fill="#0D1117">robô</text>
+        </g>
+        <g class="cv-detect" style="--delay: 1.2s">
+          <g fill="none" stroke="#5EC4B6" stroke-width="2.5" stroke-linecap="round"><path d="M52 74V62h12"/><path d="M116 62h12v12"/><path d="M128 126v12h-12"/><path d="M64 138H52v-12"/></g>
+          <rect x="52" y="39" width="44" height="18" rx="3" fill="#5EC4B6"/>
+          <text x="59" y="52" font-family="JetBrains Mono, monospace" font-size="11" fill="#0D1117">peça</text>
+        </g>
+        <g class="cv-detect" style="--delay: 2s">
+          <g fill="none" stroke="#5EC4B6" stroke-width="2.5" stroke-linecap="round"><path d="M336 88V76h12"/><path d="M392 76h12v12"/><path d="M404 132v12h-12"/><path d="M348 144h-12v-12"/></g>
+          <rect x="336" y="53" width="56" height="18" rx="3" fill="#5EC4B6"/>
+          <text x="343" y="66" font-family="JetBrains Mono, monospace" font-size="11" fill="#0D1117">sensor</text>
+        </g>
+
+        <rect class="cv-scan" x="0" y="0" width="480" height="2" fill="#5EC4B6" opacity="0.5"/>
+      </svg>
+      <figcaption>
+        <span><span class="blink-dot blink-dot--round" aria-hidden="true"></span>simulação</span>
+        <span>detecção · segmentação · rastreamento</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="marquee" aria-label="Competências">
+  <div class="marquee__track">
+    {% for copy in (1..2) %}
+    <ul class="marquee__list"{% if copy == 2 %} aria-hidden="true"{% endif %}>
+      {% for skill in portfolio.skills %}<li>{{ skill }}</li>{% endfor %}
+    </ul>
+    {% endfor %}
+  </div>
 </div>
 
-<div class="container">
-    <div class="row">
-        <div class="col-md-6">
-            <h2 class="header-light regular-pad">What is Jekyll?</h2>
-              <p class="lead">Jekyll is a simple, blog-aware, static site generator. It takes a template
-              directory containing raw text files in various formats, runs it through
-              a converter (like <a href="https://daringfireball.net/projects/markdown/">Markdown</a>)
-              and our <a href="https://github.com/Shopify/liquid/wiki">Liquid</a> renderer, and
-              spits out a complete, ready-to-publish static website suitable
-              for serving with your favorite web server. Jekyll also happens to be the engine
-              behind <a href="https://pages.github.com">GitHub Pages</a>, which means you can use Jekyll
-              to host your project’s page, blog, or website from GitHub’s servers <strong>for
-              free</strong>.</p>
-        </div>
-        <div class="col-md-6 text-center">
-            <img src="{{ "/assets/img/jekyll-dark.png" | relative_url }}" alt="Jekyll logo" class="img-responsive">
-        </div>
+<section class="section" id="sobre">
+  <div class="container">
+    <div class="about reveal">
+      <div class="about__head">
+        <p class="eyebrow">Sobre</p>
+        <h2 class="section-title">Do dado capturado à decisão tomada.</h2>
+        <p class="lead">Projetos, competências e linhas de atuação em engenharia e software: sistemas que capturam dados, processam informação, integram modelos de IA e entregam soluções úteis para operação, análise e tomada de decisão.</p>
+      </div>
+      <div class="focus-card">
+        <p class="label">Foco profissional</p>
+        <ol class="focus-list">
+          {% for item in portfolio.focus %}
+          <li><span class="focus-list__index">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>{{ item }}</li>
+          {% endfor %}
+        </ol>
+      </div>
     </div>
-    <hr>
-    <div class="row">
-        <div class="col-sm-4">
-            <h1 class="text-center"><i class="fa fa-pencil" aria-hidden="true"></i></h1>
-            <h3 class="text-center">Easy to install and publish</h3>
-            <p>Get started by cloning source into GitHub account of your project. Thanks to <a href="https://pages.github.com">GitHub Pages</a>,
-              it will be automatically compiled and published under your account's (or organisation's) subdomain under <code>github.io</code>.
-            </p>
-        </div>
-        <div class="col-sm-4">
-            <h1 class="text-center"><i class="fa fa-cogs" aria-hidden="true"></i></h1>
-            <h3 class="text-center">Modular Styling and Templating</h3>
-            <p>This template uses <a href="https://github.com/twbs/bootstrap-sass">bootstrap-sass</a> along with <a href="https://bootswatch.com/">Bootwatch themes</a>.
-            You can change the theme or write your custom one by overwriting bootstrap sass variables for a different color set, font options, etc.</p>
-        </div>
-        <div class="col-sm-4">
-            <h1 class="text-center"><i class="fa fa-code-fork" aria-hidden="true"></i></h1>
-            <h3 class="text-center">Git-based source control</h3>
-            <p>Leverage from Git version control system by
-              maintaining your documentation along with the source code; publish the page when you merge to the master branch.</p>
-        </div>
+
+    <ul class="domains reveal">
+      {% for domain in portfolio.domains %}
+      <li class="domains__item">
+        <span class="domains__name">{{ domain.name }}</span>
+        <span class="domains__desc">{{ domain.desc }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--white" id="atuacao">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="eyebrow">Áreas de atuação</p>
+      <h2 class="section-title">Na interseção entre engenharia, dados e produto.</h2>
+      <p class="lead">Foco em prototipagem rápida, integração de ferramentas e desenvolvimento incremental.</p>
+    </header>
+    <div class="card-grid">
+      {% for area in portfolio.areas %}
+      <article class="area-card reveal" style="--delay: {{ forloop.index0 | times: 80 }}ms">
+        <span class="area-card__icon">{% include icon.html name=area.icon size=28 %}</span>
+        <h3 class="area-card__title">{{ area.title }}</h3>
+        <p>{{ area.desc }}</p>
+        <ul class="tag-list">
+          {% for tag in area.tags %}<li class="tag">{{ tag }}</li>{% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
     </div>
-</div>
+  </div>
+</section>
+
+<section class="section" id="projetos">
+  <div class="container">
+    <header class="section__head section__head--split reveal">
+      <div>
+        <p class="eyebrow">Projetos em destaque</p>
+        <h2 class="section-title">Repositórios públicos, do protótipo à ferramenta.</h2>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar projetos" data-filters>
+        {% for filter in site.data.projects.filters %}
+        <button class="filter-btn" type="button" data-filter="{{ filter.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ filter.label }}</button>
+        {% endfor %}
+      </div>
+    </header>
+    <ul class="project-grid" data-projects>
+      {% for project in site.data.projects.items %}
+      <li class="project-grid__item reveal" data-cat="{{ project.cat }}" style="--delay: {{ forloop.index0 | modulo: 3 | times: 80 }}ms">
+        <a class="project-card" href="{{ project.url }}">
+          <span class="project-card__head">
+            <span class="project-card__name">{{ project.name }}</span>
+            <span class="project-card__area">{{ project.area }}</span>
+          </span>
+          <span class="project-card__desc">{{ project.desc }}</span>
+          <span class="tag-list">
+            {% for tag in project.tags %}<span class="tag tag--accent">{{ tag }}</span>{% endfor %}
+          </span>
+          <span class="project-card__cta">Ver repositório {% include icon.html name="arrow-right" size=14 %}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--dark" id="competencias">
+  <div class="container split">
+    <div class="split__col reveal">
+      <p class="eyebrow eyebrow--bright">Competências técnicas</p>
+      <h2 class="section-title">Ferramentas para construir protótipos, pipelines e aplicações.</h2>
+      <ul class="chip-list">
+        {% for skill in portfolio.skills %}<li class="chip">{{ skill }}</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="split__col reveal" style="--delay: 120ms">
+      <p class="eyebrow eyebrow--bright">Modo de trabalho</p>
+      <ol class="process">
+        {% for step in portfolio.process %}
+        <li class="process__step">
+          <span class="process__index">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>
+          <span class="process__body">
+            <span class="process__title">{{ step.title }}</span>
+            <span class="process__desc">{{ step.desc }}</span>
+          </span>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="notas">
+  <div class="container">
+    <header class="section__head section__head--split reveal">
+      <div>
+        <p class="eyebrow">Notas técnicas</p>
+        <h2 class="section-title">Base de conhecimento</h2>
+        <p class="lead">Anotações de estudo organizadas por tema, com fórmulas e referências.</p>
+      </div>
+      <a class="link-arrow" href="{{ "/notas/" | relative_url }}">Todas as notas {% include icon.html name="arrow-right" size=16 %}</a>
+    </header>
+    <div class="card-grid">
+      {% assign shown = 0 %}
+      {% for section in site.data.docs %}
+        {% for item in section.docs %}
+          {% assign item_url = item | prepend:"/docs/" | append:"/" %}
+          {% assign p = site.docs | where:"url", item_url | first %}
+          {% if p and shown < 3 and section.title != "Rascunhos" %}
+          <a class="note-card reveal" href="{{ p.url | relative_url }}" style="--delay: {{ shown | times: 80 }}ms">
+            <span class="note-card__path">{{ section.title }}</span>
+            <span class="note-card__title">{{ p.title }}</span>
+            {% if p.description %}<span class="note-card__desc">{{ p.description }}</span>{% endif %}
+          </a>
+          {% assign shown = shown | plus: 1 %}
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" id="contato">
+  <div class="container">
+    <div class="cta reveal">
+      <div class="cta__text">
+        <h2 class="section-title">Contato e colaboração</h2>
+        <p class="lead">Para acompanhar projetos, revisar repositórios ou iniciar uma colaboração técnica, comece pelo GitHub.</p>
+      </div>
+      <div class="cta__actions">
+        <a class="btn btn--dark" href="{{ site.git_address }}">{% include icon.html name="github" size=18 %} github.com/{{ site.github_username }}</a>
+        {% if site.linkedin %}<a class="btn btn--secondary" href="{{ site.linkedin }}">LinkedIn</a>{% endif %}
+        {% if site.email %}<a class="btn btn--secondary" href="mailto:{{ site.email }}">{% include icon.html name="mail" size=18 %} E-mail</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>

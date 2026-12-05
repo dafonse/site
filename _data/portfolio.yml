@@ -1,0 +1,59 @@
+# Conteúdo da página inicial.
+
+focus:
+  - IA aplicada, automação e visão computacional
+  - Robótica, Raspberry Pi, ROS e sistemas embarcados
+  - Produtos digitais para engenharia e mobilidade
+  - Organização técnica, prototipagem e validação
+
+domains:
+  - name: IA
+    desc: Modelos, visão computacional e automação
+  - name: IoT
+    desc: Raspberry Pi, firmware e sistemas conectados
+  - name: Web
+    desc: Interfaces, aplicações e documentação técnica
+  - name: Dados
+    desc: Pipelines, análise e apoio à decisão
+
+areas:
+  - title: Inteligência artificial aplicada
+    icon: eye
+    desc: Experimentos com modelos de IA, segmentação, detecção de objetos, classificação de imagens e ferramentas de apoio à decisão.
+    tags: [YOLO, Mask R-CNN, SAM]
+  - title: Robótica e sistemas embarcados
+    icon: chip
+    desc: Projetos com Raspberry Pi, atualização remota, automação, visão embarcada e integração com dispositivos físicos.
+    tags: [Raspberry Pi, ROS, Firmware]
+  - title: Produtos digitais e engenharia
+    icon: web
+    desc: Aplicações, documentação técnica, ferramentas web e sistemas voltados a mobilidade, finanças e produtividade.
+    tags: [Produto, Web, Automação]
+
+skills:
+  - Python
+  - Computer Vision
+  - Machine Learning
+  - YOLO
+  - Mask R-CNN
+  - SAM
+  - Raspberry Pi
+  - ROS
+  - Firmware
+  - Git / GitHub
+  - Jekyll / GitHub Pages
+  - HTML / CSS / JavaScript
+  - Automação
+  - Análise de dados
+  - Documentação técnica
+  - Produto digital
+
+process:
+  - title: Entendimento do problema
+    desc: Requisitos, restrições, dados disponíveis, contexto operacional e critérios de sucesso.
+  - title: Prototipagem técnica
+    desc: Uma solução mínima para validar viabilidade, arquitetura e pontos críticos.
+  - title: Integração e automação
+    desc: Pipelines, interfaces, scripts e rotinas que transformam o protótipo em ferramenta.
+  - title: Documentação e evolução
+    desc: Registro técnico, melhoria incremental e preparação para continuidade.
