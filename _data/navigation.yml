@@ -1,16 +1,13 @@
-- title: Docs
-  url: docs/home
-  
-- title: Examples
-  url: docs/examples/cheatsheet
-  
-- title: Finanças
-  sublinks:
-  - title: Home
-    url: docs/finance/index
-  - title: separator
-  - title: Indicadores
-    url: docs/finance/indicadores
-  - title: separator
-  - title: Renda Fixa
-    url: docs/finance/renda-fixa/index  
+# Links do cabeçalho. `url` é relativo ao baseurl do site.
+- title: Sobre
+  url: /#sobre
+
+- title: Projetos
+  url: /#projetos
+
+- title: Notas
+  url: /notas/
+  section: docs
+
+- title: Contato
+  url: /#contato

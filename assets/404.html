@@ -1,9 +1,19 @@
 ---
 layout: default
+title: Página não encontrada
 permalink: 404.html
+sitemap: false
 ---
 
-<div class="container text-center">
-    <p>The page you are looking for cannot be found.</p>
-    <h2>404</h2>
-</div>
+<section class="not-found">
+  <div class="container not-found__inner">
+    {% include logo.html size=144 class="logo-mark--searching" %}
+    <p class="eyebrow">Erro 404</p>
+    <h1 class="page-title">Alvo não encontrado.</h1>
+    <p class="lead">A página que você procura não existe ou mudou de endereço.</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="{{ "/" | relative_url }}">Ir para o início</a>
+      <button class="btn btn--secondary" type="button" data-search-open>{% include icon.html name="search" size=18 %} Buscar no site</button>
+    </div>
+  </div>
+</section>

@@ -5,14 +5,22 @@ sectionid: blog
 permalink: allposts.html
 ---
 
+<div class="container page-narrow">
+  <header class="page-header">
+    <p class="eyebrow">Blog</p>
+    <h1 class="page-title">Todos os posts</h1>
+  </header>
 
-<div class="container">
-    <div class="inner-content">
-        <h1>All Posts</h1> {% for page in site.posts %}
-        <p>
-            <strong><a href="{{ page.url | relative_url }}">{{ page.title }}</a></strong>
-            <span>on {{ page.date | date: "%B %e, %Y" }} {% if page.author %} by {{ page.author }}{% endif %}</span>
-        </p>
-        {% endfor %}
-    </div>
+  {% if site.posts.size > 0 %}
+  <ul class="post-list">
+    {% for post in site.posts %}
+    <li class="post-list__item">
+      <time class="post-list__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d/%m/%Y" }}</time>
+      <a class="post-list__title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="lead">Ainda não há posts publicados.</p>
+  {% endif %}
 </div>

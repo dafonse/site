@@ -1,10 +1,14 @@
-<footer class="footer">
-    <div class="container">
-
-        <p class="text-center">
-            {{ site.title }} {{ site.time | date: '%Y' }} |
-            Powered by <a href="https://github.com/aksakalli/jekyll-doc-theme">Jekyll Doc Theme</a>
-        </p>
-        <!-- <p class="text-muted">Place sticky footer content here.</p> -->
-    </div>
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <span class="site-footer__brand">
+      {% include logo.html size=24 %}
+      © {{ site.time | date: '%Y' }} {{ site.author.name }}{% if site.author.location %} · {{ site.author.location }}{% endif %}
+    </span>
+    <nav class="site-footer__links" aria-label="Rodapé">
+      <a href="{{ site.git_address }}">GitHub</a>
+      <a href="{{ "/notas/" | relative_url }}">Notas</a>
+      <a href="{{ "/feed.xml" | relative_url }}">RSS</a>
+    </nav>
+    <span class="site-footer__meta">Jekyll + GitHub Pages</span>
+  </div>
 </footer>

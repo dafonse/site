@@ -2,42 +2,37 @@
 layout: default
 ---
 
-<div class="container">
-    <div class="row">
+<div class="container page-narrow">
+  <nav class="breadcrumbs" aria-label="Trilha">
+    <a href="{{ "/allposts.html" | relative_url }}">Blog</a>
+    <span aria-hidden="true">/</span><span aria-current="page">{{ page.title }}</span>
+  </nav>
 
-        <div class="col-md-4">
-            <div class="well">
-                <h4>RECENT POSTS</h4>
-                <ul class="list-unstyled post-list-container">
-                    {% for post in site.posts limit:10 %}
-                    <li><a href="{{ post.url | relative_url }}" {% if page.title==post.title %} class="active" {% endif %}>{{ post.title }}</a></li>
-                    {% endfor %}
-                    <li><a href="{{ "/allposts" | relative_url }}">All posts ...</a></li>
-                </ul>
-            </div>
-        </div>
+  <header class="page-header">
+    <h1 class="page-title">{{ page.title }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d/%m/%Y" }}</time>{% if page.author %} · {{ page.author }}{% endif %}{% if page.meta %} · {{ page.meta }}{% endif %}
+    </p>
+  </header>
 
-        <div class="col-md-8">
-            <h1>{{ page.title }}</h1>
-            <p>{{ page.date | date: "%b %-d, %Y" }}{% if page.author %} • {{ page.author }}{% endif %}{% if page.meta %} • {{ page.meta }}{% endif %}</p>
-            <div  id="markdown-content-container">{{ content }}</div>
-            <hr>
-            <ul class="pager">
-                {% if page.previous %}
-                <li class="previous">
-                    <a href="{{ page.previous.url | relative_url }}">
-                        <span aria-hidden="true">&larr;</span> Older
-                    </a>
-                </li>
-                {% endif %} {% if page.next %}
-                <li class="next">
-                    <a href="{{ page.next.url | relative_url }}">
-                      Newer <span aria-hidden="true">&rarr;</span>
-                    </a>
-                </li>
-                {% endif %}
-            </ul>
-        </div>
+  <article class="prose">
+    {{ content }}
+  </article>
 
-    </div>
+  {% if page.previous or page.next %}
+  <nav class="pager" aria-label="Posts vizinhos">
+    {% if page.previous %}
+    <a class="pager__link" href="{{ page.previous.url | relative_url }}">
+      <span class="pager__dir">{% include icon.html name="arrow-left" size=14 %} Anterior</span>
+      <span class="pager__title">{{ page.previous.title }}</span>
+    </a>
+    {% endif %}
+    {% if page.next %}
+    <a class="pager__link pager__link--next" href="{{ page.next.url | relative_url }}">
+      <span class="pager__dir">Próximo {% include icon.html name="arrow-right" size=14 %}</span>
+      <span class="pager__title">{{ page.next.title }}</span>
+    </a>
+    {% endif %}
+  </nav>
+  {% endif %}
 </div>

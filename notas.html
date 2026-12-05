@@ -1,0 +1,43 @@
+---
+layout: default
+title: Notas
+description: Anotações de estudo organizadas por tema, com fórmulas e referências.
+permalink: /notas/
+sectionid: docs
+redirect_from:
+  - /docs/
+  - /docs/home/
+---
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow fade-up">Notas técnicas</p>
+    <h1 class="page-hero__title fade-up" style="--delay: 80ms">Base de conhecimento</h1>
+    <p class="lead fade-up" style="--delay: 160ms">{{ page.description }}</p>
+    <button class="search-trigger search-trigger--large fade-up" style="--delay: 240ms" type="button" data-search-open>
+      {% include icon.html name="search" size=18 %}
+      <span class="search-trigger__label">Buscar nas notas…</span>
+      <kbd>/</kbd>
+    </button>
+  </div>
+</section>
+
+<div class="container notes-index">
+  {% for section in site.data.docs %}
+  <section class="notes-index__group reveal">
+    <h2 class="label">{{ section.title }}</h2>
+    <div class="card-grid">
+      {% for item in section.docs %}
+        {% assign item_url = item | prepend:"/docs/" | append:"/" %}
+        {% assign p = site.docs | where:"url", item_url | first %}
+        {% if p %}
+        <a class="note-card" href="{{ p.url | relative_url }}">
+          <span class="note-card__title">{{ p.title }}</span>
+          {% if p.description %}<span class="note-card__desc">{{ p.description }}</span>{% endif %}
+        </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>

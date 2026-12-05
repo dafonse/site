@@ -1,29 +1,17 @@
-<div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
-  {% for section in site.data.docs %}
-    <div class="panel panel-default">
-      <div class="panel-heading">
-        <h4 class="panel-title">
-          <a role="button" data-toggle="collapse" data-parent="#accordion" href="#collapse-{{forloop.index}}" aria-expanded="false" aria-controls="collapse-{{forloop.index}}">
-            {{ section.title }}
-          </a>
-        </h4>
+<details class="docs-nav" open data-docs-nav>
+  <summary class="docs-nav__summary">{% include icon.html name="notes" size=18 %} Todas as notas</summary>
+  <nav aria-label="Notas">
+    {% for section in site.data.docs %}
+      <div class="docs-nav__group">
+        <span class="docs-nav__title">{{ section.title }}</span>
+        {% for item in section.docs %}
+          {% assign item_url = item | prepend:"/docs/" | append:"/" %}
+          {% assign p = site.docs | where:"url", item_url | first %}
+          {% if p %}
+            <a class="docs-nav__link" href="{{ p.url | relative_url }}"{% if item_url == page.url %} aria-current="page"{% endif %}>{{ p.title }}</a>
+          {% endif %}
+        {% endfor %}
       </div>
-      {% assign collapsed = true %}
-      {% for item in section.docs %}
-        {% assign item_url = item | prepend:"/docs/" | append:"/" %}
-        {% if item_url == page.url %}
-          {% assign collapsed = false %}
-        {% endif %}
-      {% endfor %}
-      <div class="panel-collapse{% if collapsed %} collapse{% endif %}" id="collapse-{{forloop.index}}" role="tabpanel" aria-label="Side Navigation">
-        <div class="list-group">
-          {% for item in section.docs %}
-            {% assign item_url = item | prepend:"/docs/" | append:"/" %}
-            {% assign p = site.docs | where:"url", item_url | first %}
-            <a class="list-group-item {% if item_url == page.url %}active{% endif %}" href="{{ p.url  | relative_url }}">{{ p.title }}</a>
-          {% endfor %}
-        </div>
-      </div>
-    </div>
-  {% endfor %}
-</div>
+    {% endfor %}
+  </nav>
+</details>

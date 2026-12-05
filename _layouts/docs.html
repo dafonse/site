@@ -2,26 +2,45 @@
 layout: default
 ---
 
-<div class="container">
-    <div class="row">
-        <div class="col-md-4">
-          {% include docs_nav.html %}
-        </div>
+{% comment %}Encontra o grupo do menu lateral que contém esta nota, para a trilha.{% endcomment %}
+{% assign doc_section = nil %}
+{% for section in site.data.docs %}
+  {% for item in section.docs %}
+    {% assign item_url = item | prepend:"/docs/" | append:"/" %}
+    {% if item_url == page.url %}{% assign doc_section = section.title %}{% endif %}
+  {% endfor %}
+{% endfor %}
 
-        <div class="col-md-8">
-            <h1>{{ page.title }}</h1>
-            <div id="markdown-content-container">{{ content }}</div>
-            <div style="clear:both;">
-              <p class="text-center">
-                <br />
-                <a target="_blank" href="{{site.git_edit_address}}/{{ page.path }}" class="btn btn-default" role="button">
-                  <i class="fa fa-pencil fa-lg"></i> Improve this page
-                </a>
-              </p>
-            </div>
-            <hr>
-            {% include section_nav.html %}
-        </div>
+<div class="container docs-layout">
+  <aside class="docs-sidebar">
+    {% include docs_nav.html %}
+  </aside>
 
+  <article class="docs-main">
+    <nav class="breadcrumbs" aria-label="Trilha">
+      <a href="{{ "/notas/" | relative_url }}">Notas</a>
+      {% if doc_section %}<span aria-hidden="true">/</span><span>{{ doc_section }}</span>{% endif %}
+      <span aria-hidden="true">/</span><span aria-current="page">{{ page.title }}</span>
+    </nav>
+
+    <header class="doc-header">
+      <h1 class="doc-title">{{ page.title }}</h1>
+      {% if page.description %}<p class="doc-lead">{{ page.description }}</p>{% endif %}
+      <div class="doc-meta">
+        {% if page.last_modified_at %}<span>Atualizado em {{ page.last_modified_at | date: "%d/%m/%Y" }}</span>{% endif %}
+        <a href="{{ site.git_edit_address }}/{{ page.path }}">{% include icon.html name="edit" size=14 %} Editar no GitHub</a>
+      </div>
+    </header>
+
+    <div class="prose" data-toc-source>
+      {{ content }}
     </div>
+
+    {% include section_nav.html %}
+  </article>
+
+  <aside class="toc" data-toc hidden>
+    <span class="toc__title">Nesta página</span>
+    <nav class="toc__list" aria-label="Nesta página"></nav>
+  </aside>
 </div>

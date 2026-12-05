@@ -1,0 +1,19 @@
+{% comment %}
+Marca "Mira": colchetes de detecção enquadrando o monograma df.
+Parâmetros: size (px, padrão 32), class (classes extras), label (texto acessível; sem ele a marca é decorativa).
+{% endcomment %}
+{% assign logo_size = include.size | default: 32 %}
+<svg class="logo-mark {{ include.class }}" width="{{ logo_size }}" height="{{ logo_size }}" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" focusable="false" {% if include.label %}role="img" aria-label="{{ include.label }}"{% else %}aria-hidden="true"{% endif %}>
+  <g class="logo-mark__frame" stroke-width="4">
+    <path class="logo-mark__c1" d="M6 18V6h12"/>
+    <path class="logo-mark__c2" d="M46 6h12v12"/>
+    <path class="logo-mark__c3" d="M58 46v12H46"/>
+    <path class="logo-mark__c4" d="M18 58H6V46"/>
+  </g>
+  <g class="logo-mark__glyph" stroke-width="5">
+    <circle pathLength="1" cx="24" cy="37" r="8"/>
+    <path pathLength="1" d="M32 18v27"/>
+    <path pathLength="1" d="M42 45V27a7 7 0 0 1 7-7h1"/>
+    <path pathLength="1" d="M38 31h10"/>
+  </g>
+</svg>

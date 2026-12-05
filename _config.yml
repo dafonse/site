@@ -1,23 +1,26 @@
 # Site settings
-title: Jekyll Doc Theme
-email: your-email@domain.com
+title: Dafonse
+email:
 description: >
-  Jekyll Template for Project Websites
-  providing documentation and blog post pages.
-lang: en-US
+  Portfólio profissional de engenharia, inteligência artificial, visão computacional,
+  automação, robótica e desenvolvimento de produtos digitais.
+lang: pt-BR
+author:
+  name: André Fonseca
+  location: São José dos Campos
+github_username: dafonse
+# linkedin: https://www.linkedin.com/in/seu-perfil
 
 baseurl: "/site" # the subpath of your site, e.g. /blog/
-url: https://dafonse.github.io/site # the base hostname & protocol for your site
-git_address: https://github.com/dafonse/site
+url: https://dafonse.github.io # the base hostname & protocol for your site
+git_address: https://github.com/dafonse
 git_edit_address: https://github.com/dafonse/site/blob/gh-pages
-
-# theme options from https://bootswatch.com/3/
-# comment out this to use default Bootstrap
-bootwatch: readable # cerulean cosmo custom cyborg darkly flatly journal lumen readable sandstone simplex slate solar spacelab superhero united yeti
 
 # Build settings
 markdown: kramdown
 highlighter: rouge
+kramdown:
+  math_engine: mathjax
 # Plugins (previously gems:)
 plugins:
   - jekyll-feed
@@ -28,6 +31,9 @@ plugins:
 exclude:
   - Gemfile
   - Gemfile.lock
+  - Dockerfile
+  - nginx.conf
+  - LICENSE
   - .idea/
   - .gitignore
   - README.md

@@ -5,48 +5,32 @@ the items to a comma delimited string. Split turns it into an array again.
 {% assign docs = site.data.docs | map: 'docs' | join: ',' | split: ',' %}
 
 {% comment %}
-Because this is built for every page, lets find where we are in the ordered
-document list by comparing url strings. Then if there's something previous or
-next, lets build a link to it.
+Find where we are in the ordered document list by comparing url strings,
+then link to the previous and next documents with their titles.
 {% endcomment %}
-
 {% for document in docs %}
   {% assign document_url = document | prepend:"/docs/" | append:"/" %}
   {% if document_url == page.url %}
-    <ul class="pager">
-      {% if forloop.first %}
-        <li class="previous disabled">
-          <a>
-            <span aria-hidden="true">&larr;</span> Previous
-          </a>
-        </li>
-      {% else %}
+    <nav class="pager" aria-label="Notas vizinhas">
+      {% unless forloop.first %}
         {% assign previous = forloop.index0 | minus: 1 %}
-        {% assign previous_page = docs[previous] | prepend:"/docs/" | append:"/" %}
-        <li class="previous">
-          <a href="{{ previous_page | relative_url }}">
-            <span aria-hidden="true">&larr;</span> Previous
-          </a>
-        </li>
-      {% endif %}
-
-      {% if forloop.last %}
-        <li class="next disabled">
-          <a>
-            Next <span aria-hidden="true">&rarr;</span>
-          </a>
-        </li>
-      {% else %}
+        {% assign previous_url = docs[previous] | prepend:"/docs/" | append:"/" %}
+        {% assign previous_page = site.docs | where:"url", previous_url | first %}
+        <a class="pager__link" href="{{ previous_url | relative_url }}">
+          <span class="pager__dir">{% include icon.html name="arrow-left" size=14 %} Anterior</span>
+          <span class="pager__title">{{ previous_page.title }}</span>
+        </a>
+      {% endunless %}
+      {% unless forloop.last %}
         {% assign next = forloop.index0 | plus: 1 %}
-        {% assign next_page = docs[next] | prepend:"/docs/" | append:"/" %}
-        <li class="next">
-          <a href="{{ next_page | relative_url }}">
-            Next <span aria-hidden="true">&rarr;</span>
-          </a>
-        </li>
-      {% endif %}
-      </ul>
-    <div class="clear"></div>
+        {% assign next_url = docs[next] | prepend:"/docs/" | append:"/" %}
+        {% assign next_page = site.docs | where:"url", next_url | first %}
+        <a class="pager__link pager__link--next" href="{{ next_url | relative_url }}">
+          <span class="pager__dir">Próxima {% include icon.html name="arrow-right" size=14 %}</span>
+          <span class="pager__title">{{ next_page.title }}</span>
+        </a>
+      {% endunless %}
+    </nav>
     {% break %}
   {% endif %}
 {% endfor %}

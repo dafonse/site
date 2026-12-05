@@ -1,87 +1,36 @@
-<nav class="navbar navbar-default navbar-fixed-top">
-    <div class="container navbar-container">
-        <div class="navbar-header">
-            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-        <span class="sr-only">Toggle navigation</span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-      </button>
-            <a class="navbar-brand" href="{{ site.baseurl }}/">
-                <span><img src="{{ "/assets/img/logonav.png" | relative_url }}" alt="Logo"></span> {{ site.title }}
-            </a>
-        </div>
-        <div id="navbar" class="collapse navbar-collapse">
-            <ul class="nav navbar-nav">
-              {% assign links = site.data.navigation %}
-              
-              {% for link in links %}
-                {% assign class = nil %}
-              
-                {% if page.url contains link.url %}
-                  {% assign class = 'active' %}
-                {% endif %}
-              
-                {% if link.sublinks %}
-                  <li class="dropdown {{ class }}">
-                    <a href="{% if link.url %}{{ site.baseurl }}/{{ link.url }}{% else %}{{ link.external_url }}{% endif %}" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">{{ link.title }} <span class="caret"></span></a>
-                    <ul class="dropdown-menu">
-                      
-                      {% for sublink in link.sublinks %}
-                      
-                        {% if sublink.title == 'separator' %}
-                          <li role="separator" class="divider"></li>
-                        {% else %}
-                          <li>
-                            <a href="{% if sublink.url %}{{ site.baseurl }}/{{ sublink.url }}{% else %}{{ sublink.external_url }}{% endif %}">{{ sublink.title }}</a>
-                          </li>
-                        {% endif %}
-                      
-                      {% endfor %}
-                      
-                    </ul>
-                  </li>
-                {% else %}
-                  <li class="{{ class }}">
-                    <a href="{% if link.url %}{{ site.baseurl }}/{{ link.url }}{% else %}{{ link.external_url }}{% endif %}">{{ link.title }}</a>
-                  </li>
-                {% endif %}
-              {% endfor %}
-              
-              <li {% if page.sectionid=='blog' %} class="active" {% endif %}><a href="{{ site.posts.first.url | relative_url }}">Blog</a></li>
-              
-                <!--<li {% if page.sectionid=='docs/standard' %} class="active" {% endif %}><a href="{{ "/docs/home/" | relative_url }}">Docs</a></li>
-                <li {% if page.sectionid=='modules' %} class="active" {% endif %}>
-                  <a href="{{ "/modules/" | prepend: relative_url }}" class="dropdown-toggle" data-toggle="dropdown">Modules <div class="caret"></div></a>
-                    <ul class="dropdown-menu">
-                      <li><a href="{{site.baseurl}}/modules/topic-00/first/">Introduction</a></li>
-                      <hr>
-                      <span>GIT Module</span>
-                      <li><a href="{{site.baseurl}}/modules/topic-01/second/">Repositories</a></li>
-                      <hr>
-                      <!--<hr>
-                      <span>Other</span>
-                      <li><a href="{{site.baseurl}}/topic-13/">03://Responsiveness</a></li>
-                      <hr>
-                      <span>JS Module</span>
-                      <li class="navbar-link disabled"><a href="#">13://Layout</a></li>
-                      <li class="navbar-link disabled"><a href="#">14://Functionality</a></li>
-                      <li class="navbar-link disabled"><a href="#">15://JS Website</a></li>-->
-                    <!--</ul>
-                </li>
-                <li {% if page.sectionid=='blog' %} class="active" {% endif %}><a href="{{ site.posts.first.url | relative_url }}">Blog</a></li>-->
-            </ul>
-            <div class="navbar-right">
-                <form class="navbar-form navbar-left">
-                    <div class="form-group has-feedback">
-                        <input id="search-box" type="search" class="form-control" placeholder="Search...">
-                        <i class="fa fa-search form-control-feedback"></i>
-                    </div>
-                </form>
-                <ul class="nav navbar-nav">
-                    <li><a href="{{ site.git_address }}"><i class="fa fa-github" aria-hidden="true"></i></a></li>
-                </ul>
-            </div>
-        </div>
-    </div>
-</nav>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="{{ "/" | relative_url }}">
+      {% include logo.html size=32 class="brand__mark" %}
+      <span class="brand__name">{{ site.title | downcase }}</span>
+    </a>
+
+    <button class="icon-btn nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menu">
+      <span class="nav-toggle__open">{% include icon.html name="menu" size=22 %}</span>
+      <span class="nav-toggle__close">{% include icon.html name="close" size=22 %}</span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Principal">
+      {% for link in site.data.navigation %}
+        {% assign current = false %}
+        {% if link.section and page.sectionid == link.section %}{% assign current = true %}{% endif %}
+        {% if link.url == page.url %}{% assign current = true %}{% endif %}
+        <a class="site-nav__link" href="{{ link.url | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      {% endfor %}
+      {% if site.posts.size > 0 %}
+        <a class="site-nav__link" href="{{ "/allposts.html" | relative_url }}"{% if page.sectionid == 'blog' %} aria-current="page"{% endif %}>Blog</a>
+      {% endif %}
+      <div class="site-nav__actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Buscar">
+          {% include icon.html name="search" size=16 %}
+          <span class="search-trigger__label">Buscar</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="btn btn--dark btn--sm" href="{{ site.git_address }}">
+          {% include icon.html name="github" size=16 %}
+          GitHub
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
